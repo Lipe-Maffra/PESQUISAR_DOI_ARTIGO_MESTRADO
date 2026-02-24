@@ -21,7 +21,7 @@ Se não funcionar, instale o Python e marque a opção **Add Python to PATH**.
 No CMD:
 
 ```bat
-cd "C:\Users\User\OneDrive\Área de Trabalho\Projeto pai\Mestrado_pai"
+cd "C:\Users\User\Área de Trabalho\Projeto\Mestrado"
 ```
 
 ## 3. Criar e ativar ambiente virtual (.venv)
@@ -73,7 +73,7 @@ python src\main.py dissertacao.docx
 Também funciona com espaços no nome:
 
 ```bat
-python src\main.py "claudio dissertacao final versao1 Daiane.docx"
+python src\main.py "dissertacao final versao1.docx"
 ```
 
 ## 7. Executar direto o auditor (modo alternativo)
