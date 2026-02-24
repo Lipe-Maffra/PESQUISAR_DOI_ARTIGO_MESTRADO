@@ -19,3 +19,4 @@ Thumbs.db
 # Local outputs
 *.doi_audit.txt
 *.doi_audit.csv
+resultados/

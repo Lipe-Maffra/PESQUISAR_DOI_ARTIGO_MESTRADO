@@ -1,6 +1,6 @@
 ﻿# Auditor de DOI (Mestrado)
 
-Ferramenta para extrair DOIs de arquivos `.docx`, `.pdf` ou `.txt` e validar na API da Crossref.
+Ferramenta para extrair DOIs de arquivos `.docx`, `.pdf` ou `.txt`, validar na API da Crossref e fazer um duplo check de compatibilidade da referencia.
 
 ## 1. Pré-requisitos
 
@@ -88,16 +88,18 @@ Aceita: `.docx`, `.pdf`, `.txt`.
 
 ## 8. Saída gerada
 
-Após rodar, serão criados 2 arquivos ao lado do arquivo original:
+Após rodar, serão criados 2 arquivos dentro da pasta `resultados` (na raiz do projeto):
 
-- `arquivo.doi_audit.txt`
-- `arquivo.doi_audit.csv`
+- `resultados\arquivo.doi_audit.txt`
+- `resultados\arquivo.doi_audit.csv`
 
 Além disso, o terminal mostra:
 
 - quantidade de DOIs encontrados
-- quais foram válidos
-- quais foram inválidos/não encontrados
+- `OK`: DOI existe e o contexto da referencia parece compativel (titulo/ano/autores)
+- `SUSPEITO`: DOI existe, mas o contexto nao parece bater (possivel referencia errada)
+- `INCONCLUSIVO`: DOI existe, mas nao houve evidencias suficientes para confirmar
+- `INVALIDO`: DOI nao encontrado/erro na Crossref
 
 ## 9. Encerrar ambiente virtual
 
@@ -112,6 +114,7 @@ deactivate
 - `ModuleNotFoundError`: ambiente virtual não ativado ou dependências não instaladas.
 - `Arquivo nao encontrado`: arquivo não está na pasta `trabalho` (quando usar `main.py`) ou nome está diferente.
 - `Falha de rede/timeout`: sem internet ou instabilidade ao consultar Crossref.
+- `SUSPEITO`: revise manualmente a referencia e o DOI, pois pode haver DOI correto para artigo diferente.
 
 ---
 
